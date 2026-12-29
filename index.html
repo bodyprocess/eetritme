@@ -330,7 +330,7 @@ form .ck{display:flex;gap:12px;font-weight:400;align-items:flex-start}
 <style>.join{align-items:center}.start{font-size:19px}.keus{font-weight:700;background:var(--bg);border-radius:18px;padding:14px 20px;width:fit-content}</style><div><h2>Begin met jouw schema</h2></div>
 <form id="f"><p class="w start">Stuur Maikel een bericht. Hij neemt contact met je op en bespreekt je vragenlijst en hoe je betaalt. Je zit nog nergens aan vast.</p>
 <p class="w keus" id="keus" role="status" hidden></p>
-<div class="w pick"><a class="btn" id="wa" href="https://wa.me/31614448845">Stuur via WhatsApp</a><a class="btn" href="https://bodyprocess.nl/contact/">Contact via Body Process</a></div>
+<div class="w pick"><a class="btn" id="wa" href="https://wa.me/31614448845">Stuur via WhatsApp</a><a class="btn" data-mail="knop" href="https://bodyprocess.nl/contact/">Contact via Body Process</a></div>
 <p class="w">Liever bellen? <a href="tel:+31614448845">06 14448845</a></p>
 </form>
 </div><svg class="wave" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C260 66 520 52 760 30S1100 0 1200 18V64H0Z" fill="#4cc9c0" opacity=".45"/><path d="M0 26C260 74 540 58 780 38S1110 12 1200 30V64H0Z" fill="var(--beet)"/></svg></section>
@@ -345,8 +345,9 @@ footer b{font:700 27px Figtree,sans-serif}
 <div><a href="#voorbeeld">Voorbeeld</a><br><a href="#app">De app</a><br><a href="#prijs">Prijs</a><br><a href="#vragen">Vragen</a></div>
 <div><a href="voedingsschema-afvallen.html">Voedingsschema om af te vallen</a><br><a href="voedingscoach-deurne.html">Jouw voedingscoach</a><br><a href="voedingsschema-deurne.html">Voedingsschema op maat</a></div>
 <div>Energiestraat 1<br>5753 RN Deurne<br>KvK 62851934</div>
-<div><a href="tel:+31614448845">06 14448845</a><br><a href="https://bodyprocess.nl/contact/">Contact</a></div>
+<div><a href="tel:+31614448845">06 14448845</a><br><a href="https://bodyprocess.nl/contact/" data-mail="adres">Contact</a></div>
 </div></footer>
+<script id="mailjs">fetch('mail.txt').then(r=>r.ok?r.text():'').then(t=>{t=t.trim();if(!/^[^\s@<>"?&]+@[^\s@<>"?&]+\.[a-z]{2,}$/i.test(t))return;document.querySelectorAll('[data-mail]').forEach(a=>{a.href='mailto:'+t;if(a.dataset.mail=='adres')a.textContent=t;else{a.textContent='Stuur per e-mail';a.addEventListener('click',()=>{const b=new URL(document.getElementById('wa').href).searchParams.get('text');a.href='mailto:'+t+'?subject='+encodeURIComponent('Interesse in Eetritme')+'&body='+encodeURIComponent(b)})}})}).catch(()=>{})</script>
 
 <script>
 {
