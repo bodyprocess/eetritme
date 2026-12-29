@@ -228,19 +228,23 @@ figure{margin:0}
 .erv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:36px 0 28px;padding:0;list-style:none}
 .erv li{background:var(--bg);border-radius:28px;padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;gap:22px}
 .erv blockquote{margin:0;font-size:19px;line-height:1.5}
-.erv cite{font-style:normal;margin-top:auto}.erv cite b{display:block}
+.erv cite{font-style:normal;margin-top:auto}
 .sub2{margin-top:18px}
+.gkop{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.score{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:24px;padding:14px 24px;text-decoration:none}.score>b{font:800 46px/1 Figtree,sans-serif;letter-spacing:-.03em}.score small{display:block;font-weight:600}
+.ster{color:light-dark(#c77700,#ffb938);font-size:20px;letter-spacing:2px;line-height:1.2;display:block}
+.van{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:15px;font-weight:700}
 @media(max-width:860px){.erv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="ervaringen"><div class="in">
-<h2>Wat klanten zeggen over het eten</h2>
-<p class="sub2">Deze klanten kregen voedingsbegeleiding van Maikel bij Body Process.</p>
+<div class="gkop"><h2>Wat klanten zeggen op Google</h2><a class="score" href="https://www.google.com/maps/place/?q=place_id:ChIJpc_fdUY7x0cRIFstVfuaclI"><b>5,0</b><span><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><small>Beoordeling op Google</small></span></a></div>
+<p class="sub2">Echte Google-reviews over Maikel van Body Process.</p>
 <ul class="erv">
-<li><blockquote>“Er is veel variatie in de maaltijden, waardoor het goed vol te houden is en je niet het gevoel hebt dat je op dieet bent.”</blockquote><cite><b>Daisy</b>Google-review over Fit in 6</cite></li>
-<li><blockquote>“Er staan veel lekkere en gezonde gerechten in die we zelf niet zo snel zouden verzinnen.”</blockquote><cite><b>Luc</b>Over het FITinZES-programma</cite></li>
-<li><blockquote>“Ik heb hier veel aan gehad qua stuk bewustwording rondom voeding.”</blockquote><cite><b>Laurie N.</b>Google-review</cite></li>
+<li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Er is veel variatie in de maaltijden, waardoor het goed vol te houden is en je niet het gevoel hebt dat je op dieet bent.”</blockquote><cite><b>Daisy</b></cite></li>
+<li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Ik heb hier veel aan gehad qua stuk bewustwording rondom voeding.”</blockquote><cite><b>Laurie N.</b></cite></li>
+<li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Maikel van Body Process luistert goed naar je doelen en maakt dan een prima plan om deze doelen te kunnen bereiken.”</blockquote><cite><b>Uccelli</b></cite></li>
 </ul>
-<p><a href="https://bodyprocess.nl/ervaringen/">Lees alle ervaringen</a></p>
+<p><a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJpc_fdUY7x0cRIFstVfuaclI">Bekijk alle reviews op Google</a></p>
 </div></section>
 
 <style>
@@ -305,17 +309,11 @@ form .ck{display:flex;gap:12px;font-weight:400;align-items:flex-start}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="aanmelden" class="wv"><div class="in join">
-<div><h2>Begin met jouw schema</h2><p>Kies je abonnement en je doel, en stuur Maikel een bericht. Hij neemt contact met je op en bespreekt je vragenlijst en hoe je betaalt. Je zit nog nergens aan vast.</p><p>Liever bellen? <a href="tel:+31614448845">06 14448845</a></p></div>
-<form id="f">
-<fieldset class="w"><legend>Welk abonnement kies je?</legend><div class="pick">
-<label><input type="radio" name="abo" id="abo-jaar" value="1 jaar (€ 14,99 per maand)" checked><span>1 jaar, € 14,99 per maand</span></label>
-<label><input type="radio" name="abo" id="abo-half" value="een half jaar (€ 19,99 per maand)"><span>Half jaar, € 19,99 per maand</span></label></div></fieldset>
-<fieldset class="w"><legend>Wat is je doel?</legend><div class="pick">
-<label><input type="radio" name="doel" id="doel-fit" value="fitter eten" checked><span>Fitter eten</span></label>
-<label><input type="radio" name="doel" id="doel-af" value="afvallen"><span>Afvallen</span></label>
-<label><input type="radio" name="doel" id="doel-sp" value="spieren opbouwen"><span>Spieren opbouwen</span></label></div></fieldset>
+<style>.join{align-items:center}.start{font-size:19px}.keus{font-weight:700;background:var(--bg);border-radius:18px;padding:14px 20px;width:fit-content}</style><div><h2>Begin met jouw schema</h2></div>
+<form id="f"><p class="w start">Stuur Maikel een bericht. Hij neemt contact met je op en bespreekt je vragenlijst en hoe je betaalt. Je zit nog nergens aan vast.</p>
+<p class="w keus" id="keus" role="status" hidden></p>
 <div class="w pick"><a class="btn" id="wa" href="https://wa.me/31614448845">Stuur via WhatsApp</a><a class="btn" id="ml" href="mailto:info@bodyprocess.nl">Stuur per e-mail</a></div>
-<p class="w note">Je bericht staat al klaar. Je kunt het nog aanpassen voordat je het verstuurt.</p>
+<p class="w">Liever bellen? <a href="tel:+31614448845">06 14448845</a></p>
 </form>
 </div><svg class="wave" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C260 66 520 52 760 30S1100 0 1200 18V64H0Z" fill="#4cc9c0" opacity=".45"/><path d="M0 26C260 74 540 58 780 38S1110 12 1200 30V64H0Z" fill="var(--beet)"/></svg></section>
 
@@ -344,10 +342,11 @@ const show=k=>{const d=D[k],s=i=>d.reduce((a,m)=>a+m[i],0);
 $('meals').innerHTML=d.map((m,i)=>`<li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[i]}"/></svg></span><div><small>${m[0]} ${m[1]}</small><b>${m[2]}</b></div><em>${m[3]} kcal</em></li>`).join('');
 $('tot').innerHTML=`<svg viewBox="0 0 96 96" role="img" aria-label="${n(s(3))} kcal"><circle cx="48" cy="48" r="42" fill="#fff" stroke="#a6e4df" stroke-width="7"/><circle cx="48" cy="48" r="42" fill="none" stroke="#0c3b3c" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="${s(3)/32} 100" transform="rotate(-90 48 48)"/><text x="48" y="51">${n(s(3))}</text><text x="48" y="67">kcal</text></svg><div><b>${N[k]}</b><span>${s(4)} g eiwit op deze dag</span></div>`};
 document.querySelectorAll('[name=dag]').forEach(r=>r.addEventListener('change',()=>show(r.value)));show('fit');
-document.querySelectorAll('[data-abo]').forEach(k=>k.addEventListener('click',()=>{const e=$(k.dataset.abo);if(!e.checked)e.click()}));
-const bericht=()=>{const v=n=>document.querySelector(`[name=${n}]:checked`).value,t=`Hallo Maikel, ik heb interesse in Eetritme. Ik kies voor ${v('abo')} en mijn doel is ${v('doel')}. Wil je contact met mij opnemen?`;
+document.querySelectorAll('[data-abo]').forEach(k=>k.addEventListener('click',()=>{const e=$(k.dataset.abo);if(e&&!e.checked)e.click()}));
+let abo='',doel='';const bericht=()=>{const t='Hallo Maikel, ik heb interesse in Eetritme.'+(abo?` Ik kies voor ${abo}.`:'')+(doel?` Mijn doel is ${doel}.`:'')+' Wil je contact met mij opnemen?';
 $('wa').href='https://wa.me/31614448845?text='+encodeURIComponent(t);$('ml').href='mailto:info@bodyprocess.nl?subject='+encodeURIComponent('Interesse in Eetritme')+'&body='+encodeURIComponent(t)};
-$('f').addEventListener('change',bericht);bericht();
+document.querySelectorAll('[data-abo]').forEach(k=>k.addEventListener('click',()=>{const j=k.dataset.abo=='abo-jaar';abo=j?'1 jaar (€ 14,99 per maand)':'een half jaar (€ 19,99 per maand)';$('keus').hidden=false;$('keus').textContent='Je keuze: '+(j?'1 jaar, € 14,99 per maand':'half jaar, € 19,99 per maand');bericht()}));
+document.querySelectorAll('[name=dag]').forEach(r=>r.addEventListener('change',()=>{doel=N[r.value].toLowerCase();bericht()}));bericht();
 }
 </script>
 </body>
