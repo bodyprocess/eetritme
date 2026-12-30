@@ -272,7 +272,7 @@ figure{margin:0}
 .erv li{background:var(--bg);border-radius:28px;padding:clamp(24px,2.6vw,34px);display:flex;flex-direction:column;gap:22px}
 .erv blockquote{margin:0;font-size:19px;line-height:1.5}
 .erv cite{font-style:normal;margin-top:auto}
-.app2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:32px 0 clamp(56px,7vw,92px);padding:0;list-style:none}
+.app2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:clamp(36px,4vw,52px) 0 0;padding:0;list-style:none}
 .app2 li{background:#0c3b3c;color:#fff;border-radius:28px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:22px}
 .app2 span{align-self:flex-start;background:#4cc9c0;color:#0c1c1d;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:700;line-height:1.1}
 .app2 blockquote{margin:0;font-size:clamp(21px,2.1vw,27px);line-height:1.35;font-weight:600}
@@ -287,11 +287,6 @@ figure{margin:0}
 .stip{display:flex;justify-content:center;margin-bottom:18px}.stip button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}.stip button::before{content:"";width:10px;height:10px;border-radius:9px;background:light-dark(#8fb9b6,#4d7a78);transition:width .25s}.stip button[aria-current=true]::before{width:26px;background:var(--teal)}}
 </style>
 <section id="ervaringen"><div class="in">
-<h2>Wat klanten van de app vinden</h2>
-<ul class="app2">
-<li><span>Ervaring met de app</span><blockquote>“De app is makkelijk en gebruiksvriendelijk. Ik kan niet meer zonder.”</blockquote><cite><b>Mike</b></cite></li>
-<li><span>Ervaring met de app</span><blockquote>“Een hele fijne app met gevarieerde en lekkere recepten.”</blockquote><cite><b>Nikki</b></cite></li>
-</ul>
 <div class="gkop"><h2>Wat klanten zeggen op Google</h2><a class="score" href="https://www.google.com/maps/place/?q=place_id:ChIJpc_fdUY7x0cRIFstVfuaclI"><b>5,0</b><span><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><small>Beoordeling op Google</small></span></a></div>
 <ul class="erv" id="erv" tabindex="0" aria-label="Google-reviews, schuif opzij voor de volgende">
 <li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Er is veel variatie in de maaltijden, waardoor het goed vol te houden is en je niet het gevoel hebt dat je op dieet bent.”</blockquote><cite><b>Daisy</b></cite></li>
@@ -309,6 +304,10 @@ u.addEventListener('scroll',zet,{passive:true});zet();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting&&!klaar)t=setInterval(()=>{if(u.scrollWidth<=u.clientWidth+4)return;if(n<k.length-1)naar(n+1);else{naar(0);stop()}},4500)},{threshold:.6}).observe(u)})();
 </script>
 <p><a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJpc_fdUY7x0cRIFstVfuaclI">Bekijk alle reviews op Google</a></p>
+<ul class="app2">
+<li><span>Ervaring met de app</span><blockquote>“De app is makkelijk en gebruiksvriendelijk. Ik kan niet meer zonder.”</blockquote><cite><b>Mike</b></cite></li>
+<li><span>Ervaring met de app</span><blockquote>“Een hele fijne app met gevarieerde en lekkere recepten.”</blockquote><cite><b>Nikki</b></cite></li>
+</ul>
 </div></section>
 
 <style>
