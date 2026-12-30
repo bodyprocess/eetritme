@@ -277,37 +277,37 @@ figure{margin:0}
 .app2 span{align-self:flex-start;background:#4cc9c0;color:#0c1c1d;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:700;line-height:1.1}
 .app2 blockquote{margin:0;font-size:clamp(21px,2.1vw,27px);line-height:1.35;font-weight:600}
 .app2 cite{font-style:normal;margin-top:auto}
-@media(max-width:760px){.app2{grid-template-columns:minmax(0,1fr)}}
 .gkop{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .score{display:flex;align-items:center;gap:16px;background:var(--bg);border-radius:24px;padding:14px 24px;text-decoration:none}.score>b{font:800 46px/1 Figtree,sans-serif;letter-spacing:-.03em}.score small{display:block;font-weight:600}
 .ster{color:light-dark(#c77700,#ffb938);font-size:20px;letter-spacing:2px;line-height:1.2;display:block}
 .van{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:15px;font-weight:700}
 .stip{display:none}
-@media(max-width:860px){.erv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);margin-bottom:12px}.erv::-webkit-scrollbar{display:none}.erv li{flex:0 0 min(84%,400px);scroll-snap-align:start}
-.stip{display:flex;justify-content:center;margin-bottom:18px}.stip button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}.stip button::before{content:"";width:10px;height:10px;border-radius:9px;background:light-dark(#8fb9b6,#4d7a78);transition:width .25s}.stip button[aria-current=true]::before{width:26px;background:var(--teal)}}
+@media(max-width:860px){.schuif{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px))!important;padding-inline:max(5vw,16px)!important;scroll-padding-inline:max(5vw,16px);margin-bottom:12px!important}.schuif::-webkit-scrollbar{display:none}.schuif li{flex:0 0 min(84%,400px);scroll-snap-align:start}
+.stip{display:flex;justify-content:center;margin-bottom:18px}.app2+.stip{margin-bottom:0}.stip button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}.stip button::before{content:"";width:10px;height:10px;border-radius:9px;background:light-dark(#8fb9b6,#4d7a78);transition:width .25s}.stip button[aria-current=true]::before{width:26px;background:var(--teal)}}
 </style>
 <section id="ervaringen"><div class="in">
 <div class="gkop"><h2>Wat klanten zeggen op Google</h2><a class="score" href="https://www.google.com/maps/place/?q=place_id:ChIJpc_fdUY7x0cRIFstVfuaclI"><b>5,0</b><span><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><small>Beoordeling op Google</small></span></a></div>
-<ul class="erv" id="erv" tabindex="0" aria-label="Google-reviews, schuif opzij voor de volgende">
+<ul class="erv schuif" tabindex="0" aria-label="Google-reviews, schuif opzij voor de volgende">
 <li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Er is veel variatie in de maaltijden, waardoor het goed vol te houden is en je niet het gevoel hebt dat je op dieet bent.”</blockquote><cite><b>Daisy</b></cite></li>
 <li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Ik heb hier veel aan gehad qua stuk bewustwording rondom voeding.”</blockquote><cite><b>Laurie N.</b></cite></li>
 <li><div class="van"><span class="ster" role="img" aria-label="5 van de 5 sterren">★★★★★</span><span>Google-review</span></div><blockquote>“Maikel van Body Process luistert goed naar je doelen en maakt dan een prima plan om deze doelen te kunnen bereiken.”</blockquote><cite><b>Uccelli</b></cite></li>
 </ul>
-<div class="stip" id="stip"></div>
-<script>
-(()=>{const u=document.getElementById('erv'),k=[...u.children],s=document.getElementById('stip');let n=0,t=0,klaar=false;
-const naar=i=>u.scrollTo({left:k[i].offsetLeft-k[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),stop=()=>{klaar=true;clearInterval(t)};
-k.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review '+(i+1)+' van '+k.length);b.onclick=()=>{stop();naar(i)};s.append(b)});
-const zet=()=>{const max=u.scrollWidth-u.clientWidth;n=max>0&&u.scrollLeft>max-8?k.length-1:k.reduce((b,e,i)=>Math.abs(e.offsetLeft-k[0].offsetLeft-u.scrollLeft)<Math.abs(k[b].offsetLeft-k[0].offsetLeft-u.scrollLeft)?i:b,0);[...s.children].forEach((b,i)=>b.setAttribute('aria-current',i===n))};
-u.addEventListener('scroll',zet,{passive:true});zet();
-['pointerdown','touchstart','wheel','focusin','keydown'].forEach(e=>u.addEventListener(e,stop,{passive:true}));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting&&!klaar)t=setInterval(()=>{if(u.scrollWidth<=u.clientWidth+4)return;if(n<k.length-1)naar(n+1);else{naar(0);stop()}},4500)},{threshold:.6}).observe(u)})();
-</script>
+<div class="stip"></div>
 <p><a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJpc_fdUY7x0cRIFstVfuaclI">Bekijk alle reviews op Google</a></p>
-<ul class="app2">
+<ul class="app2 schuif" tabindex="0" aria-label="Ervaringen met de app, schuif opzij voor de volgende">
 <li><span>Ervaring met de app</span><blockquote>“De app is makkelijk en gebruiksvriendelijk. Ik kan niet meer zonder.”</blockquote><cite><b>Mike</b></cite></li>
 <li><span>Ervaring met de app</span><blockquote>“Een hele fijne app met gevarieerde en lekkere recepten.”</blockquote><cite><b>Nikki</b></cite></li>
 </ul>
+<div class="stip"></div>
+<script>
+document.querySelectorAll('.schuif').forEach(u=>{const k=[...u.children],s=u.nextElementSibling;let n=0,t=0,klaar=false,rust=0;
+const naar=i=>u.scrollTo({left:k[i].offsetLeft-k[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),stop=()=>{klaar=true;clearInterval(t)};
+k.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ervaring '+(i+1)+' van '+k.length);b.onclick=()=>{stop();naar(i)};s.append(b)});
+const zet=()=>{const max=u.scrollWidth-u.clientWidth;n=max>0&&u.scrollLeft>max-8?k.length-1:k.reduce((b,e,i)=>Math.abs(e.offsetLeft-k[0].offsetLeft-u.scrollLeft)<Math.abs(k[b].offsetLeft-k[0].offsetLeft-u.scrollLeft)?i:b,0);[...s.children].forEach((b,i)=>b.setAttribute('aria-current',i===n))};
+u.addEventListener('scroll',zet,{passive:true});zet();
+['pointerdown','touchstart','touchmove','wheel','keydown','pointermove'].forEach(e=>u.addEventListener(e,()=>{rust=Date.now()+6000},{passive:true}));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting&&!klaar)t=setInterval(()=>{if(u.scrollWidth<=u.clientWidth+4||Date.now()<rust||u.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return;naar(n<k.length-1?n+1:0)},4000)},{threshold:.6}).observe(u)});
+</script>
 </div></section>
 
 <style>
