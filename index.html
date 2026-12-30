@@ -306,7 +306,7 @@ k.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.set
 const zet=()=>{const max=u.scrollWidth-u.clientWidth;n=max>0&&u.scrollLeft>max-8?k.length-1:k.reduce((b,e,i)=>Math.abs(e.offsetLeft-k[0].offsetLeft-u.scrollLeft)<Math.abs(k[b].offsetLeft-k[0].offsetLeft-u.scrollLeft)?i:b,0);[...s.children].forEach((b,i)=>b.setAttribute('aria-current',i===n))};
 u.addEventListener('scroll',zet,{passive:true});zet();
 ['pointerdown','touchstart','touchmove','wheel','keydown','pointermove'].forEach(e=>u.addEventListener(e,()=>{rust=Date.now()+6000},{passive:true}));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting&&!klaar)t=setInterval(()=>{if(u.scrollWidth<=u.clientWidth+4||Date.now()<rust||u.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return;naar(n<k.length-1?n+1:0)},4000)},{threshold:.6}).observe(u)});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting&&!klaar)t=setInterval(()=>{if(u.scrollWidth<=u.clientWidth+4||Date.now()<rust||u.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return;naar(n<k.length-1?n+1:0)},2800)},{threshold:.6}).observe(u)});
 </script>
 </div></section>
 
