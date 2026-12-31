@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.eetritme.nl/sitemap.xml
+Sitemap: https://www.mijnvoedingsapp.nl/sitemap.xml
