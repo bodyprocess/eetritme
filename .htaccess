@@ -1,5 +1,4 @@
 RewriteEngine On
 RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteCond %{HTTP_HOST} ^(www\.)?eetritme\.nl$ [NC,OR]
-RewriteCond %{HTTP_HOST} ^mijnvoedingsapp\.nl$ [NC]
-RewriteRule ^ https://www.mijnvoedingsapp.nl%{REQUEST_URI} [R=302,L]
+RewriteCond %{HTTP_HOST} ^www\.mijnvoedingsapp\.nl$ [NC]
+RewriteRule ^ https://mijnvoedingsapp.nl%{REQUEST_URI} [R=302,L]
